@@ -1,7 +1,8 @@
 import BotonFavorito from '../components/BotonFavorito.jsx'
 import { artistaPorId, artistas } from '../data/artistas.js'
 import { artistasDe, eventos } from '../data/eventos.js'
-import { NOMBRES_DISCOTECAS, iconoLocal } from '../data/salas.js'
+import { NOMBRES_DISCOTECAS } from '../data/salas.js'
+import { IconCampana, IconDestacado, IconMic, IconoLocal } from '../components/iconos.jsx'
 import { inicio } from '../data/textos.js'
 import ConcertCard from './ConcertCard.jsx'
 import { perfilDeGustos, recomendar } from './recomendaciones.js'
@@ -97,9 +98,9 @@ function Home({
           type="button"
           onClick={onVerAvisos}
           aria-label={noLeidos > 0 ? `Avisos, ${noLeidos} sin ver` : 'Avisos'}
-          className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-superficie text-lg hover:bg-borde"
+          className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-superficie text-texto hover:bg-borde"
         >
-          🔔
+          <IconCampana className="h-5 w-5" />
           {noLeidos > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-acento px-1 text-xs font-bold text-fondo">
               {noLeidos}
@@ -126,7 +127,7 @@ function Home({
               {ARTISTAS_SUGERIDAS.map((artista) => (
                 <SugerenciaFavorito
                   key={artista.id}
-                  icono="🎤"
+                  icono={<IconMic className="h-4 w-4 text-suave" />}
                   nombre={artista.nombre}
                   onAbrir={() => onVerArtista(artista)}
                   onSeguir={() => onCambiarArtistaFavorito(artista.id)}
@@ -135,7 +136,7 @@ function Home({
               {SUGERIDOS.map((nombre) => (
                 <SugerenciaFavorito
                   key={nombre}
-                  icono={iconoLocal(nombre)}
+                  icono={<IconoLocal nombre={nombre} className="h-4 w-4 text-suave" />}
                   nombre={nombre}
                   onAbrir={() => onVerLocal(nombre)}
                   onSeguir={() => onCambiarFavorito(nombre)}
@@ -148,10 +149,20 @@ function Home({
             {/* Tus artistas y locales favoritos, deslizando en horizontal */}
             <div className="sin-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
               {artistasFavoritos.map(artistaPorId).map((artista) => (
-                <Pildora key={artista.id} icono="🎤" nombre={artista.nombre} onAbrir={() => onVerArtista(artista)} />
+                <Pildora
+                  key={artista.id}
+                  icono={<IconMic className="h-4 w-4" />}
+                  nombre={artista.nombre}
+                  onAbrir={() => onVerArtista(artista)}
+                />
               ))}
               {favoritos.map((nombre) => (
-                <Pildora key={nombre} icono={iconoLocal(nombre)} nombre={nombre} onAbrir={() => onVerLocal(nombre)} />
+                <Pildora
+                  key={nombre}
+                  icono={<IconoLocal nombre={nombre} className="h-4 w-4" />}
+                  nombre={nombre}
+                  onAbrir={() => onVerLocal(nombre)}
+                />
               ))}
             </div>
             {deFavoritos.length === 0 ? (
@@ -176,7 +187,9 @@ function Home({
               : 'Según tus favoritos, tus compras, lo que miras y dónde van tus amigos.'
           }
         >
-          ✨ Quizás te interese
+          <span className="inline-flex items-center gap-1.5">
+            <IconDestacado className="h-3.5 w-3.5" /> Quizás te interese
+          </span>
         </Titulo>
         {recomendados.map(({ evento, motivo }) => (
           <ConcertCard key={evento.id} concierto={evento} ubicacion={ubicacion} motivo={motivo} onElegir={onElegir} />

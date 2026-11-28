@@ -5,6 +5,7 @@ import UbicacionSelector from './UbicacionSelector.jsx'
 import { TODOS } from './formato.js'
 import { DISTANCIA_MAX_KM, estaDentroDelRadio } from './distancia.js'
 import { esEsteFinde, esHoy, esProximo } from './tiempo.js'
+import { IconMic, IconFiesta } from '../components/iconos.jsx'
 
 // ---------- Constantes ----------
 // Lista de géneros sin repetir, sacada de los eventos
@@ -12,7 +13,19 @@ const GENEROS = [TODOS, ...new Set(eventos.map((evento) => evento.genero))]
 // Opciones del filtro por fecha
 const CUANDO = { todas: 'Cualquier día', hoy: 'Hoy', finde: 'Este finde' }
 // Opciones del filtro por tipo de plan (concierto en sala o fiesta en discoteca)
-const QUE = { todo: 'Todo', conciertos: '🎤 Conciertos', fiestas: '🪩 Fiestas' }
+const QUE = {
+  todo: 'Todo',
+  conciertos: (
+    <span className="inline-flex items-center justify-center gap-1.5">
+      <IconMic className="h-4 w-4" /> Conciertos
+    </span>
+  ),
+  fiestas: (
+    <span className="inline-flex items-center justify-center gap-1.5">
+      <IconFiesta className="h-4 w-4" /> Fiestas
+    </span>
+  ),
+}
 
 // ¿Cae el evento en la fecha elegida?
 function cumpleFecha(evento, cuando) {

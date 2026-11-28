@@ -1,4 +1,5 @@
 import { esConcierto } from '../data/eventos.js'
+import { IconMic, IconFiesta } from '../components/iconos.jsx'
 import { formatearFecha } from './formato.js'
 
 // Agrupa las entradas por evento, de la más próxima a la más lejana: [{ concierto, entradas }]
@@ -92,12 +93,15 @@ function RegaladaRow({ entrada, onAbrir }) {
 }
 
 // Bloque de entradas de un tipo de plan (conciertos o fiestas); vacío no se pinta
-function Bloque({ titulo, grupos, onAbrir }) {
+function Bloque({ icono, titulo, grupos, onAbrir }) {
   if (grupos.length === 0) return null
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xs font-bold uppercase tracking-widest text-suave">
-        {titulo} · {grupos.length}
+      <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-suave">
+        {icono}
+        <span>
+          {titulo} · {grupos.length}
+        </span>
       </h2>
       {grupos.map((grupo) => (
         <GrupoRow key={grupo.concierto.id} grupo={grupo} onAbrir={onAbrir} />
@@ -139,8 +143,8 @@ function MyTickets({ entradas, onAbrir, onBuscar }) {
       ) : (
         <p className="text-sm text-suave">Ya has dado todas tus entradas.</p>
       )}
-      <Bloque titulo="🎤 Conciertos" grupos={conciertos} onAbrir={onAbrir} />
-      <Bloque titulo="🪩 Fiestas" grupos={fiestas} onAbrir={onAbrir} />
+      <Bloque icono={<IconMic className="h-4 w-4" />} titulo="Conciertos" grupos={conciertos} onAbrir={onAbrir} />
+      <Bloque icono={<IconFiesta className="h-4 w-4" />} titulo="Fiestas" grupos={fiestas} onAbrir={onAbrir} />
 
       {regaladas.length > 0 && (
         <section className="mt-4 flex flex-col gap-2 border-t border-borde pt-4">
