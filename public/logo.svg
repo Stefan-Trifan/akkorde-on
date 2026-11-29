@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Isotipo «el pliegue»: A maciza con la cara derecha doblada y el punto «on» en lima -->
+  <path d="M50 4 50 58 32 94H4Z" fill="#fbfbf2"/>
+  <path d="M50 4 96 94H68L50 58Z" fill="#c9c9bd"/>
+  <circle cx="50" cy="81" r="6.5" fill="#d4ff00"/>
+</svg>
