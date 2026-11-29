@@ -26,8 +26,8 @@ function Footer() {
           <p>Proyectos III · U-tad · 2026-27</p>
         </div>
       </div>
-      {/* Nombre gigante de cierre, cortado por abajo */}
-      <p className="pointer-events-none overflow-hidden text-center font-display text-[22vw] leading-[0.75] text-ink/5 uppercase select-none dark:text-paper/5" aria-hidden="true">
+      {/* Nombre gigante de cierre, cortado por abajo. Va en vw (escala con el ancho, no con el zoom) y sin saltos de linea: si no, parte por el guion */}
+      <p className="pointer-events-none overflow-hidden text-center font-display text-[17vw] leading-[0.75] whitespace-nowrap text-ink/5 uppercase select-none dark:text-paper/5" aria-hidden="true">
         Akkorde-on
       </p>
     </footer>
