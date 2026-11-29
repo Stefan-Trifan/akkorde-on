@@ -60,21 +60,3 @@ export function useContador(hasta, duracion = 1400) {
 
   return [ref, valor]
 }
-
-// Modo claro/oscuro: cambia .dark en <html> y lo guarda (en privado puede fallar: cambia igual)
-export function useTema() {
-  const [oscuro, setOscuro] = useState(() => document.documentElement.classList.contains('dark'))
-
-  function cambiar() {
-    const nuevo = !oscuro
-    document.documentElement.classList.toggle('dark', nuevo)
-    try {
-      localStorage.setItem('tema', nuevo ? 'dark' : 'light')
-    } catch {
-      // sin localStorage: no se recuerda, pero cambia
-    }
-    setOscuro(nuevo)
-  }
-
-  return [oscuro, cambiar]
-}
