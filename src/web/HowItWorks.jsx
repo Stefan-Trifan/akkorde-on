@@ -1,33 +1,45 @@
 import { comoFunciona, solucion } from '../data/textos.js'
 
-// Cómo funciona: la solución en 3 beneficios y los 4 pasos para comprar
+// Cómo funciona: la solución en una frase y los 4 pasos para comprar
 function HowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-32 bg-superficie py-16">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-extrabold text-texto">{solucion.titulo}</h2>
-          <ul className="grid gap-3 md:grid-cols-3">
+    <section id="como-funciona" className="border-y border-ink/10 bg-bone/60 py-24 lg:py-32 dark:border-line dark:bg-coal/60">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+          <div>
+            <p className="text-sm font-bold tracking-widest text-acid-deep uppercase dark:text-acid">{solucion.titulo}</p>
+            <h2 className="mt-3 font-display text-5xl leading-none uppercase sm:text-6xl">
+              Del móvil
+              <br />a la primera fila
+            </h2>
+          </div>
+          <ul className="flex max-w-md flex-col gap-1 text-ink/75 dark:text-smoke">
             {solucion.beneficios.map((beneficio) => (
-              <li key={beneficio.titulo} className="text-suave">
-                <strong className="text-texto">{beneficio.titulo}.</strong> {beneficio.texto}
+              <li key={beneficio.titulo}>
+                <strong className="text-ink dark:text-paper">{beneficio.titulo}.</strong> {beneficio.texto}
               </li>
             ))}
           </ul>
         </div>
 
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {comoFunciona.map((paso) => (
-            <li key={paso.paso} className="flex flex-col gap-2 rounded-2xl border border-borde bg-fondo p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-acento font-extrabold text-fondo">
-                {paso.paso}
+            <li
+              key={paso.paso}
+              className="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid"
+              data-reveal
+            >
+              <span className="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">
+                {String(paso.paso).padStart(2, '0')}
               </span>
-              <h3 className="font-bold text-texto">{paso.titulo}</h3>
-              <p className="text-sm text-suave">{paso.texto}</p>
+              <h3 className="text-xl font-bold">{paso.titulo}</h3>
+              <p className="text-ink/70 dark:text-smoke">{paso.texto}</p>
             </li>
           ))}
         </ol>
-        <p className="text-center text-sm text-suave">¿Al final no puedes ir? Revende tu entrada al mismo precio que pagaste.</p>
+        <p className="mt-10 text-center text-ink/70 dark:text-smoke" data-reveal>
+          ¿Al final no puedes ir? Revende tu entrada <strong className="text-ink dark:text-paper">al mismo precio que pagaste</strong>.
+        </p>
       </div>
     </section>
   )

@@ -1,15 +1,130 @@
 @import "tailwindcss";
 
-/* Colores de Akkorde-on sacados del logo: lima #def808, crema #f7feb4, negro y blanco */
+/* Modo oscuro por clase (.dark en <html>) para que el boton de la web lo cambie y se guarde.
+   La web arranca en oscuro (es la marca); la demo no usa dark: y no le afecta */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Colores de la app (demo): se mantienen los nombres; el lima pasa al de la lamina del logo */
   --color-fondo: #0b0b09;
   --color-superficie: #1a1a15;
   --color-borde: #34342a;
   --color-texto: #fbfbfb;
   --color-suave: #bdbda8;
-  --color-acento: #def808;
+  --color-acento: #d4ff00;
   --color-crema: #f7feb4;
-  --color-exito: #def808;
+  --color-exito: #d4ff00;
+
+  /* Colores de la web, sacados del sistema de logo «El pliegue»: #101010 · #242424 · #D4FF00 · #FBFBF2 */
+  --color-acid: #d4ff00;
+  --color-acid-deep: #4d5c00; /* el lima no se lee como texto sobre fondo claro */
+  --color-ink: #101010;
+  --color-coal: #1a1a1a;
+  --color-line: #2c2c2c;
+  --color-smoke: #a8a89a;
+  --color-paper: #fbfbf2;
+  --color-bone: #ecebdf;
+  --color-hot: #ff3d81; /* rosa de aviso: reventa y precios inflados */
+
+  /* Fuentes: Anton para titulares de cartel, Space Grotesk para leer */
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.75rem;
+  --radius-chip: 999px;
+  --shadow-glow: 0 0 0 1px rgb(212 255 0 / 0.25), 0 20px 60px -15px rgb(212 255 0 / 0.45);
+  --breakpoint-xs: 26rem;
+
+  /* Animaciones registradas: cada --animate-X crea la utilidad animate-X */
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-eq: eq 1.1s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-glow: glow 7s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem) skewY(3deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* la cinta lleva la lista dos veces: mover -50% deja la segunda copia donde empezo la primera */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes eq {
+    from {
+      transform: scaleY(0.25);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1rem);
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+}
+
+/* anim-delay-150 = animation-delay 150 ms, para escalonar entradas sin estilos en linea */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* Entrada con muescas laterales: dos circulos recortados a media altura */
+@utility ticket {
+  mask:
+    radial-gradient(circle at 0 50%, transparent 0.9rem, #000 0.95rem) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.9rem, #000 0.95rem) right / 51% 100% no-repeat;
+}
+
+/* Texto vaciado (solo borde) para titulares gigantes; el borde sigue el color del texto */
+@utility text-outline {
+  -webkit-text-stroke: 2px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grano de pelicula encima del hero: ruido SVG en linea, muy suave */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Aparecer al hacer scroll: useReveal anade .is-visible al entrar en pantalla.
+   Sin JS o con «reducir movimiento», todo se ve desde el principio */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+  }
+  .js [data-reveal].is-visible {
+    @apply animate-rise;
+  }
 }
 
 /* Filas que se deslizan en horizontal (chips de género) sin enseñar la barra de scroll */
@@ -20,7 +135,12 @@
   display: none;
 }
 
-/* Los enlaces del menú bajan suavemente hasta cada sección */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* que el menu fijo no tape el titulo al saltar a un ancla */
+}
+
+::selection {
+  background: var(--color-acid);
+  color: var(--color-ink);
 }
