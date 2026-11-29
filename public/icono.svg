@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0b0b09"/>
-  <text x="256" y="300" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="230" fill="#fbfbfb">A</text>
-  <text x="256" y="420" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="110" fill="#def808">-on</text>
+  <!-- icono de la app: cuadrado entero (el sistema le pone las esquinas) con el isotipo centrado -->
+  <rect width="512" height="512" fill="#101010"/>
+  <g transform="translate(116 112) scale(2.8)">
+    <path d="M50 4 50 58 32 94H4Z" fill="#fbfbf2"/>
+    <path d="M50 4 96 94H68L50 58Z" fill="#c9c9bd"/>
+    <circle cx="50" cy="81" r="6.5" fill="#d4ff00"/>
+  </g>
 </svg>
