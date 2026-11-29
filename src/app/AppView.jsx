@@ -21,15 +21,16 @@ import { crearEntradasDemo } from '../demo/entradasDemo.js' // DEMO:
 import { UBICACION_INICIAL } from '../data/zonas.js'
 import { GASTOS_GESTION, TODOS, crearCodigoEntrada } from './formato.js'
 import { DISTANCIA_MAX_KM } from './distancia.js'
+import { IconInicio, IconBuscar, IconEntrada, IconAmigos, IconCampana } from '../components/iconos.jsx'
 
 // ---------- Constantes ----------
 // Pestañas de la barra inferior
 const PESTANAS = [
-  { pantalla: 'inicio', texto: 'Inicio', icono: '🏠' },
-  { pantalla: 'buscar', texto: 'Buscar', icono: '🔍' },
-  { pantalla: 'entradas', texto: 'Mis entradas', icono: '🎟️' },
-  { pantalla: 'amigos', texto: 'Amigos', icono: '👥' },
-  { pantalla: 'avisame', texto: 'Avísame', icono: '🔔' },
+  { pantalla: 'inicio', texto: 'Inicio', Icono: IconInicio },
+  { pantalla: 'buscar', texto: 'Buscar', Icono: IconBuscar },
+  { pantalla: 'entradas', texto: 'Mis entradas', Icono: IconEntrada },
+  { pantalla: 'amigos', texto: 'Amigos', Icono: IconAmigos },
+  { pantalla: 'avisame', texto: 'Avísame', Icono: IconCampana },
 ]
 // DEMO: segundos que tarda en «aceptar» una solicitud de amistad (con backend, lo decide la otra persona)
 const SEGUNDOS_ACEPTAR = 3
@@ -380,8 +381,8 @@ function AppView({ onAbrirAvisame }) {
               pantalla === pestana.pantalla ? 'text-acento' : 'text-suave'
             }`}
           >
-            <span className="relative text-lg" aria-hidden="true">
-              {pestana.icono}
+            <span className="relative" aria-hidden="true">
+              <pestana.Icono className="h-6 w-6" />
               {pestana.pantalla === 'amigos' && recibidas.length > 0 && (
                 <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-acento px-1 text-[10px] font-bold text-fondo">
                   {recibidas.length}

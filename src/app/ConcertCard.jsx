@@ -1,4 +1,5 @@
-import { etiquetaTipo, iconoLocal } from '../data/salas.js'
+import { etiquetaTipo } from '../data/salas.js'
+import { IconoLocal, IconDestacado } from '../components/iconos.jsx'
 import { textoDesde } from './venta.js'
 import { distanciaAConcierto, formatearDistancia } from './distancia.js'
 import { etiquetaFecha } from './tiempo.js'
@@ -14,26 +15,32 @@ function ConcertCard({ concierto, ubicacion, motivo, onElegir }) {
     <button
       type="button"
       onClick={() => onElegir(concierto)}
-      className="group flex w-full gap-3 rounded-2xl border border-borde bg-superficie p-2 text-left transition hover:border-acento"
+      className="group flex w-full gap-4 rounded-2xl border border-borde bg-superficie p-2.5 text-left transition hover:border-acento"
     >
       <img src={concierto.imagen} alt="" className="h-24 w-24 shrink-0 rounded-xl object-cover object-left" />
-      <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5 pr-1">
+      <div className="flex min-w-0 flex-1 flex-col justify-between py-1 pr-1">
         <div className="flex items-center gap-2 text-xs font-semibold">
           <span
-            className={`rounded-full px-2 py-0.5 uppercase ${esPronto ? 'bg-acento text-fondo' : 'bg-fondo text-crema'}`}
+            className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 uppercase ${esPronto ? 'bg-acento text-fondo' : 'bg-fondo text-crema'}`}
           >
             {fecha} · {concierto.hora}
           </span>
           <span className="truncate text-suave">{concierto.genero}</span>
         </div>
         <span className="truncate font-bold text-texto group-hover:text-acento">{concierto.nombre}</span>
-        <span className="truncate text-sm text-suave">
-          {iconoLocal(concierto.sala)} {concierto.sala}
-          {distancia !== null && ` · ${formatearDistancia(distancia)}`}
+        <span className="flex items-center gap-1 truncate text-sm text-suave">
+          <IconoLocal nombre={concierto.sala} className="h-4 w-4 shrink-0" />
+          <span className="truncate">
+            {concierto.sala}
+            {distancia !== null && ` · ${formatearDistancia(distancia)}`}
+          </span>
         </span>
         <div className="flex items-center justify-between">
           {motivo ? (
-            <span className="truncate pr-2 text-xs font-semibold text-acento">✨ {motivo}</span>
+            <span className="flex items-center gap-1 truncate pr-2 text-xs font-semibold text-acento">
+              <IconDestacado className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{motivo}</span>
+            </span>
           ) : (
             <span className="text-xs text-suave">{etiquetaTipo(concierto.sala)}</span>
           )}
