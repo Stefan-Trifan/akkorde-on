@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Modo oscuro por clase (.dark en <html>) para que el boton de la web lo cambie y se guarde.
-   La web arranca en oscuro (es la marca); la demo no usa dark: y no le afecta */
+/* La web va siempre en oscuro (es la marca): .dark fijo en <html> de index.html.
+   La demo no usa dark: y no le afecta */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

@@ -13,13 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-    <!-- Antes de pintar: tema guardado (oscuro por defecto) y clase .js para las animaciones de scroll -->
+    <!-- Antes de pintar: clase .js para las animaciones de scroll (sin JS, todo se ve desde el principio) -->
     <script>
       document.documentElement.classList.add('js')
-      try {
-        const guardado = localStorage.getItem('tema')
-        document.documentElement.classList.toggle('dark', guardado ? guardado === 'dark' : true)
-      } catch {}
     </script>
     <title>Akkorde-on · Los acordes de hoy no se repiten</title>
   </head>
