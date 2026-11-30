@@ -3,11 +3,12 @@
 // las cifras salen de textos.js (fuente OCU) y las respuestas, de cómo funciona Akkorde-on.
 import { cifra } from './textos.js'
 
-// Video conceptual del Sprint 2: Short de YouTube, en vertical (9:16)
-export const VIDEO_YOUTUBE_ID = 'mIycoXS5m7g'
+// Video conceptual del Sprint 3 (Nico y Fran): YouTube oculto, en horizontal (16:9).
+// El del Sprint 2 era el Short 'mIycoXS5m7g' (vertical)
+export const VIDEO_YOUTUBE_ID = 'YAd57JaUMxQ'
 export const VIDEO_PROVISIONAL = false
 // true = vídeo vertical (Short, 9:16); false = horizontal (16:9). Cambiarlo si el vídeo nuevo es apaisado
-export const VIDEO_VERTICAL = true
+export const VIDEO_VERTICAL = false
 
 // Fran (05-11): misma entrada en 2-3 plataformas, precio final con gastos, enlace y fecha.
 // Provisional: el caso de Bad Bunny que ya usamos en la cifra de la web.
