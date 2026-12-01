@@ -3,9 +3,9 @@
 // las cifras salen de textos.js (fuente OCU) y las respuestas, de cómo funciona Akkorde-on.
 import { cifra } from './textos.js'
 
-// Video conceptual del Sprint 3 (Nico y Fran): YouTube oculto, en horizontal (16:9).
-// El del Sprint 2 era el Short 'mIycoXS5m7g' (vertical)
-export const VIDEO_YOUTUBE_ID = 'YAd57JaUMxQ'
+// Video conceptual del Sprint 3: YouTube oculto, en horizontal (16:9).
+// Antes estuvieron 'YAd57JaUMxQ' (primera versión del S3) y el Short 'mIycoXS5m7g' del Sprint 2 (vertical)
+export const VIDEO_YOUTUBE_ID = '3oxRI2PVqWo'
 export const VIDEO_PROVISIONAL = false
 // true = vídeo vertical (Short, 9:16); false = horizontal (16:9). Cambiarlo si el vídeo nuevo es apaisado
 export const VIDEO_VERTICAL = false
